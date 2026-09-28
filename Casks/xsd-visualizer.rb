@@ -15,14 +15,15 @@ cask "xsd-visualizer" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :monterey"
+  depends_on macos: :monterey
 
   app "XSD Visualizer.app"
 
   # O app não tem assinatura Apple Developer ID: sem isso o macOS bloqueia a primeira abertura.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/XSD Visualizer.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:           ["-dr", "com.apple.quarantine", "{{appdir}}/XSD Visualizer.app"],
+        writable_paths: ["{{appdir}}/XSD Visualizer.app"]
   end
 
   zap trash: "~/Library/Application Support/XsdVisualizer"
