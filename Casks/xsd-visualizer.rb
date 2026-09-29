@@ -1,9 +1,9 @@
 cask "xsd-visualizer" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.3.1"
-  sha256 arm:   "5c4c317cb31e3d5b23e1130f595471c5e8e9da4ffd301957ed0348ea4b21e3c1",
-         intel: "ff787c568d7e6530d7945d11020189a29f3678423f4b8e5add34b4ac3277bf5e"
+  version "1.4.0"
+  sha256 arm:   "f8771aa0baf6ece16d0f99750857b4a3b8ad8acd3419d4a99bd941b5d34f168a",
+         intel: "8d0d22c9d8f3c375508ccc3f73a6d87218cbeb40ddf7103be7aa0130a119fc58"
 
   url "https://github.com/renatoassis01/xsd-visualizer/releases/download/v#{version}/XsdVisualizer-#{version}-macos-#{arch}.dmg"
   name "XSD Visualizer"
